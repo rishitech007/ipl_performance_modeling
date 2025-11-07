@@ -36,7 +36,7 @@ def train_jepa_model(model, train_loader, val_loader, epochs=50, lr=0.001):
             # Forward pass
             predictions = model(sequences)
             
-            # Split predictions into runs and wicket
+            # Split predictions into runs and runs per over
             runs_pred = predictions[:, 0]
             rpo_pred = predictions[:, 1]
             
@@ -133,7 +133,7 @@ def main():
     input_dim = X_train.shape[2]  # Feature dimension
     hidden_dim = 128
     latent_dim = 64
-    # Use runs scored and wicket as target
+    # Use runs scored and RPO as target
     target_dim = 2  
 
     model = CricketJEPA(input_dim, hidden_dim, latent_dim, target_dim)
